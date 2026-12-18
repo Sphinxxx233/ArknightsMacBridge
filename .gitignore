@@ -1,0 +1,7 @@
+.DS_Store
+/build/
+/dist/
+*.dSYM/
+*.app/
+*.xcuserstate
+__pycache__/

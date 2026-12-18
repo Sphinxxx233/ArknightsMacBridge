@@ -1,0 +1,26 @@
+name: macOS build and protocol tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bridge:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check source and bundle metadata
+        run: |
+          plutil -lint Resources/Info.plist
+          for script in scripts/*.sh; do bash -n "$script"; done
+      - name: Debug build and isolated loopback tests
+        run: bash scripts/test.sh
+      - name: Package and verify the release archive
+        run: bash scripts/package.sh
